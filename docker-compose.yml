@@ -1,0 +1,11 @@
+services:
+  csdp725:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    command: >
+      uv run streamlit run app.py --server.address=0.0.0.0 --server.runOnSave=true --server.fileWatcherType=poll
