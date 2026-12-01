@@ -1,3 +1,5 @@
+import base64
+from html import escape
 from pathlib import Path
 import pandas as pd
 import streamlit as st
@@ -76,7 +78,8 @@ def weather_missing():
 def events(kind):
     ev = pd.read_csv(DATA / f"Sagar Patel/extreme_{kind}_events.csv", parse_dates=["peak_time_utc"])
     ev["storm"] = [STORMS.get((kind, r), "") for r in ev["rank"]]
-    ev["label"] = [f"#{r.rank} · {r.peak_time_local[:10]} · {r.peak_level_m:.3f} m  {r.storm}" for r in ev.itertuples()]
+    ev["label"] = [f"#{r.rank}: {r.peak_time_local[:10]}, {r.peak_level_m:.3f} m" + (f", {r.storm}" if r.storm else "")
+                   for r in ev.itertuples()]
     return ev
 
 
@@ -125,10 +128,12 @@ def kpis(items):
 
 
 def show(fig, note, height=380):
+    # Each chart sits in a bordered card, like the static figures in gallery()
     fig.update_layout(template="plotly_white", height=height, margin=dict(l=10, r=10, t=50, b=10),
                       legend=dict(orientation="h", y=-0.15))
-    st.plotly_chart(fig, use_container_width=True)
-    st.caption(note)
+    with st.container(border=True):
+        st.plotly_chart(fig, use_container_width=True)
+        st.caption(note)
 
 
 def section(title, note, static=False):
@@ -140,10 +145,20 @@ def section(title, note, static=False):
                 "They do not change when you move the year slider or the filters above.")
 
 
+@st.cache_data(show_spinner=False)
+def image_src(file):
+    path = DATA / file
+    kind = "svg+xml" if path.suffix.lower() == ".svg" else path.suffix.lower().lstrip(".").replace("jpg", "jpeg")
+    return f"data:image/{kind};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
 def gallery(figures, cols=2):
-    grid = st.columns(cols)
-    for i, (file, title, note) in enumerate(figures):
-        with grid[i % cols]:
-            st.image(str(DATA / file), use_container_width=True)
-            st.markdown(f"**{title}**")
-            st.caption(note)
+    # A grid of bordered cards. Cards in a row share one height, and images in a grid
+    # share one display height, so titles and captions line up.
+    img_height = {1: "auto", 2: "320px", 3: "240px"}.get(cols, "200px")
+    cards = "".join(
+        f'<div class="fig-card"><img src="{image_src(file)}" alt="{escape(title)}" style="height: {img_height};">'
+        f'<div class="fig-title">{escape(title)}</div><div class="fig-note">{escape(note)}</div></div>'
+        for file, title, note in figures)
+    st.markdown(f'<div class="fig-grid" style="grid-template-columns: repeat({cols}, minmax(0, 1fr));">{cards}</div>',
+                unsafe_allow_html=True)

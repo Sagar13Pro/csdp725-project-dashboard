@@ -8,7 +8,7 @@ tide = by_year(load("tide_daily"), yr)
 wx = by_year(load("weather_daily"), yr)
 has_wx = len(wx) > 0
 
-st.title("Objective 4 · Tide and weather analysis and prediction (Devika Paranjpe)")
+st.title("Objective 4: Tide and weather analysis and prediction (Devika Paranjpe)")
 
 section("Tide and weather patterns for the selected years", "Interactive: changes with the year slider.")
 kpis([("Avg water level (m)", f"{tide['wl_mean'].mean():.3f}"), ("Highest level (m)", f"{tide['wl_max'].max():.2f}"),

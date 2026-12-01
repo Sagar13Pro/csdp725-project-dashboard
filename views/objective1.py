@@ -7,7 +7,7 @@ yr = years()
 storms = load("storm_records")
 types = sorted(storms["type"].unique())
 
-st.title("Objective 1 · Data collection and storm forecasting (Jungho An)")
+st.title("Objective 1: Data collection and storm forecasting (Jungho An)")
 
 section("Storm records explorer", "Interactive: changes with the year slider and the storm type filter. "
         "NOAA NCEI Storm Events for Worcester County and Maryland Beaches, 2008–2025.")
@@ -29,9 +29,9 @@ with c2:
 section("Results from Objective 1: storm forecast models",
         "From the storm prediction report (random forest, trained to 2022, tested on 2023–2025).", static=True)
 c1, c2 = st.columns(2)
-c1.markdown("**Experiment 1 · forecast a specific day**")
+c1.markdown("**Experiment 1: forecast a specific day**")
 c1.dataframe(OBJ1_DAY, hide_index=True)
-c2.markdown("**Experiment 2 · forecast a storm window**")
+c2.markdown("**Experiment 2: forecast a storm window**")
 c2.dataframe(OBJ1_WINDOW, hide_index=True)
 gallery(FIGURES["Jungho An"], cols=4)
 st.info(OBJ1_CONCLUSION)

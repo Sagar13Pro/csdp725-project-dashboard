@@ -99,11 +99,11 @@ Weather missing-value codes (99, 999, 9999) are removed when the file is read.
 | Section | Page | Owner | Interactive section |
 |---|---|---|---|
 | Overview | Project overview | All | Key numbers, daily water level with extreme events, yearly trend, events per year |
-| Overview | Data at a glance | All | Tide and weather readings per year, data sources |
-| Objectives | 1 · Storm forecasting | Jungho An | Storm records by type and year, property damage, missing weather data |
-| Objectives | 2 · Tide data cleaning | Teana Atia | Missing, flagged and preliminary tide readings by month |
-| Objectives | 3 · Extreme water events | Sagar Patel | Events by type and season, wind and pressure charts, top 10 table, event close-up |
-| Objectives | 4 · Analysis & prediction | Devika Paranjpe | Tide and weather patterns for the selected years |
+| Overview | Data at a glance | All | Tide readings, weather days and storm records per year, data sources |
+| Objectives | 1: Storm forecasting | Jungho An | Storm records by type and year, property damage, missing weather data |
+| Objectives | 2: Tide data cleaning | Teana Atia | Missing water levels by month |
+| Objectives | 3: Extreme water events | Sagar Patel | Events by type and season, wind and pressure charts, top 10 table, event close-up |
+| Objectives | 4: Analysis & prediction | Devika Paranjpe | Tide and weather patterns for the selected years |
 
 Each objective page has two parts:
 

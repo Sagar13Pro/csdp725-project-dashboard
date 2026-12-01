@@ -6,7 +6,7 @@ from findings import FIGURES
 
 yr = years()
 
-st.title("Objective 3 · Extreme water level events (Sagar Patel)")
+st.title("Objective 3: Extreme water level events (Sagar Patel)")
 
 section("Extreme event explorer", "Interactive: changes with the year slider, event type and season. "
         "High = top 1% of readings (≥ 1.102 m), low = bottom 1% (≤ −0.154 m).")
